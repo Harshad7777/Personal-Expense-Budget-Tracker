@@ -52,3 +52,16 @@ A clean, secure PHP 8+ web application for tracking personal income, expenses, m
    - `DB_USER=root`
    - `DB_PASS=`
 3. Point your web server's document root to `public/` (or run `php -S localhost:8000 -t public`).
+
+### Option 3: Deploy on Render (Free Tier)
+1. Push this repository to GitHub (includes `Dockerfile`).
+2. On [render.com](https://render.com), click **New + → Web Service** and connect your GitHub repo.
+3. Choose **Docker** as the Runtime and select the **Free** instance type.
+4. *(Recommended for persistent data)* Connect a free external MySQL database (e.g. Aiven or Clever Cloud), import `database/schema.mysql.sql`, and add these **Environment Variables** in Render:
+   - `DB_DRIVER=mysql`
+   - `DB_HOST=<your-mysql-host>`
+   - `DB_PORT=<your-mysql-port>`
+   - `DB_NAME=<your-db-name>`
+   - `DB_USER=<your-db-user>`
+   - `DB_PASS=<your-db-password>`
+   *(Without these, it defaults to SQLite, which works for testing but resets when Render restarts the free container.)*
