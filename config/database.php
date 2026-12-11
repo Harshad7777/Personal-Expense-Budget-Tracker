@@ -30,6 +30,16 @@ function get_db(): PDO
         $pass = getenv('DB_PASS') ?: '';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+
+        $useSsl = getenv('DB_SSL') === 'true' || str_contains($host, 'tidbcloud.com');
+        if ($useSsl) {
+            $sslCa = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+            if (file_exists($sslCa)) {
+                $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+            }
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+        }
+
         $pdo = new PDO($dsn, $user, $pass, $options);
         return $pdo;
     }
