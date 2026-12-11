@@ -1,0 +1,14 @@
+# Local SQLite databases
+database/*.sqlite
+database/*.sqlite-*
+database/*.db
+
+# Environment & local config
+.env
+.env.local
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
